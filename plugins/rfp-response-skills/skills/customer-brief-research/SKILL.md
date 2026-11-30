@@ -9,7 +9,7 @@ metadata:
 
 # Customer Brief Research
 
-Consume `customer-brief.md`; create `research-pack.md`; and use [the editable worksheet](../assets/Customer-Brief-Research-Worksheet.docx) as the structured work surface.
+Consume `customer-brief.md`; create `research-pack.md`; and use [the worksheet](assets/customer-brief-research-worksheet.md) as the structured work surface. Work in a copy of it, and produce a Word or Google Doc version only when the user asks for one.
 
 ## Workflow
 

@@ -1,7 +1,6 @@
 ---
 name: external-research
-description: Discover the right public sources for this offering and write a
-  full trust-classified research report in one run.
+description: Discover the right public sources for this offering and write a full trust-classified research report in one run.
 license: Custom terms. See LICENSE.txt
 metadata:
   display_name: External Research

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Sync skills from the AutoRFP.ai marketing site into skills/.
+// Sync skills from the AutoRFP.ai marketing site into the plugin's skills/
+// folder (sync-config.json pluginDir).
 //
 // The site (ConquestCapital/site) is the source of truth. Its build writes one
 // Claude package per skill page to frontend/public/skills/files/<slug>.skill
@@ -14,18 +15,21 @@
 // --no-fetch  skip `git fetch origin main` in the site checkout
 //
 // Never edit files under skills/ by hand: change the skill on the site, merge,
-// then run this script again.
+// then run this script again. A skill that holds a file Anthropic's directory
+// would refuse (see scripts/lib/directory-rules.mjs) stops the sync: fix it on
+// the site first.
 
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RESERVED_WORDS, SKILL_NAME, readSkillFrontmatter } from './lib/frontmatter.mjs';
+import { checkPluginFile, frontmatterLineProblems } from './lib/directory-rules.mjs';
+import { RESERVED_WORDS, SKILL_NAME, readSkillFrontmatter, splitFrontmatter } from './lib/frontmatter.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(readFileSync(join(root, 'scripts/sync-config.json'), 'utf8'));
-const skillsDir = join(root, 'skills');
+const skillsDir = join(root, config.pluginDir, 'skills');
 const IGNORED = new Set(['.DS_Store', 'Thumbs.db', 'desktop.ini', '__MACOSX']);
 
 function arg(flag) {
@@ -52,6 +56,17 @@ function removeIgnored(dir) {
     if (IGNORED.has(entry)) rmSync(p, { recursive: true, force: true });
     else if (statSync(p).isDirectory()) removeIgnored(p);
   }
+}
+
+function listFiles(dir, prefix = '') {
+  const out = [];
+  for (const entry of readdirSync(dir)) {
+    const p = join(dir, entry);
+    const rel = prefix ? `${prefix}/${entry}` : entry;
+    if (statSync(p).isDirectory()) out.push(...listFiles(p, rel));
+    else out.push(rel);
+  }
+  return out;
 }
 
 function setFrontmatterName(skillMd, name) {
@@ -110,6 +125,15 @@ try {
       errors.push(`${entry.slug}: SKILL.md name "${name}" contains a reserved word (claude/anthropic).`);
       continue;
     }
+    const skillMdText = readFileSync(join(pkg, 'SKILL.md'), 'utf8');
+    const ruleErrors = frontmatterLineProblems(splitFrontmatter(skillMdText).raw).map((p) => `SKILL.md frontmatter ${p}`);
+    for (const f of listFiles(pkg)) {
+      ruleErrors.push(...checkPluginFile(`skills/${name}/${f}`, readFileSync(join(pkg, f))).errors);
+    }
+    if (ruleErrors.length) {
+      errors.push(`${entry.slug}: Anthropic's directory would refuse this skill. Fix it on the site:\n    ${ruleErrors.join('\n    ')}`);
+      continue;
+    }
     if (synced.some((s) => s.name === name)) {
       errors.push(`${entry.slug}: two skills resolve to the name "${name}".`);
       continue;
@@ -151,7 +175,7 @@ try {
     cpSync(s.pkg, dest, { recursive: true });
     console.log(`synced   ${s.name.padEnd(28)} <- ${s.slug}`);
   }
-  console.log(`\n${synced.length} skills synced from ${sha.slice(0, 9)}. Review with: git status skills`);
+  console.log(`\n${synced.length} skills synced from ${sha.slice(0, 9)}. Review with: git status ${config.pluginDir}/skills`);
 } finally {
   rmSync(work, { recursive: true, force: true });
 }
