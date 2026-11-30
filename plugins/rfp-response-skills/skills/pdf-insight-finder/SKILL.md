@@ -26,11 +26,11 @@ Use the supplied customer brief and research pack as a relevance lens. Create an
 
 Research guides what to look for; it never proves a claim in the PDF. Retain all qualifiers, dates, geographies, and units. Do not highlight generic boilerplate or keyword matches without a meaningful claim.
 
-## Script
+## Annotation
 
-Run `scripts/annotate_pdf.py` when Python 3, local file access, and PyMuPDF are available. It accepts an exact-text JSON manifest with `page`, `category` (`stat`, `risk`, `opportunity`), and `text`; it fails if an excerpt cannot be found.
+When Python 3, local file access, and PyMuPDF are available, write and run a short annotation step that follows [Annotating the PDF](references/annotate-pdf.md). It takes an exact-text JSON manifest with `page`, `category` (`stat`, `risk`, `opportunity`), and `text`, and writes no output if an excerpt cannot be found.
 
-If the script or PDF editing is unavailable, still produce `pdf-evidence-ledger.md` and the exact-text JSON manifest. State that annotation was not generated and do not imply that a PDF was modified.
+If PDF editing is unavailable, still produce `pdf-evidence-ledger.md` and the exact-text JSON manifest. State that annotation was not generated and do not imply that a PDF was modified.
 
 ## Evidence rules
 

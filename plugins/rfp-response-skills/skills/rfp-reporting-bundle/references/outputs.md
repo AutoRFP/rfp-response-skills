@@ -37,8 +37,8 @@ Build notes:
 
 ## Spreadsheet (any client, or on request)
 
-1. Copy `assets/bid-reporting-dashboard.xlsx` and name the copy `[company]-bid-dashboard-[period].xlsx`.
-2. On Deals, Bids, Leaks and Renewals, delete the example rows (every row with its Example column filled).
+1. Build the spreadsheet from the [Workbook](workbook.md) and name it `[company]-bid-dashboard-[period].xlsx`. When refreshing, reuse the user's last copy instead.
+2. On Deals, Bids, Leaks and Renewals, delete any test rows (every row with its Example column filled).
 3. Paste the pulled data under the navy headers, in the column order from [Connections](connections.md). Gray headers are formulas: leave them, and fill them down to the last row of data. On Bids, Value (column E) is a formula, so the export goes into A:D and from F onwards.
 4. On Dashboard, set the period start and end, how many must-win deals to list (five by default), the look-ahead days and the as-at date for activity flags. Last period fills itself.
 5. Recalculate, check that no cell shows an error, and replace the note of any tile whose data is missing with Not tracked and the field to capture.

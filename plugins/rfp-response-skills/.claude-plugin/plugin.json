@@ -21,7 +21,7 @@
     "executive-summary",
     "bid-management"
   ],
-  "icon": "assets/icon.png",
+  "icon": "./assets/icon.png",
   "documentationUrl": "https://autorfp.ai/blog/how-to-respond-to-an-rfp-with-claude",
   "supportUrl": "https://autorfp.ai/contact",
   "privacyPolicyUrl": "https://autorfp.ai/legal/privacy",

@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "rfp-response-skills",
-      "source": "./",
+      "source": "./plugins/rfp-response-skills",
       "description": "Agent skills for RFP, tender and bid responses: go/no-go qualification, compliance matrix, buyer and competitor research, executive summaries, contradiction checks, evaluation panel review, SME interview prep and bid reporting.",
       "version": "1.0.0",
       "author": {

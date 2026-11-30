@@ -46,7 +46,7 @@ A data point with no source is a number that will show **Not tracked**. List tho
 
 ## 4. Export fallback
 
-Ask for one file per tab of `assets/bid-reporting-dashboard.xlsx`, as CSV or XLSX: one row per record, dates as YYYY-MM-DD, amounts in one currency with no symbols. Columns in this order:
+Ask for one file per data tab of the [Workbook](workbook.md), as CSV or XLSX: one row per record, dates as YYYY-MM-DD, amounts in one currency with no symbols. Columns in this order:
 
 **Deals** (CRM, plus the weekly review): Deal ID, Account, Deal name, Segment, Size band, Amount, Status (Open, Won, Lost), Created, Close date, Forecast category (Commit, Most likely, Best case, Pipeline, Closed), Needs an RFP (Y or N), Owner, Stage, Last activity, Buyer contacts, Readiness (On track, Watch, At risk), Main risk, The ask.
 

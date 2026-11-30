@@ -32,7 +32,7 @@ Read [Connections](references/connections.md) and follow it:
 1. Check what is connected: CRM, RFP platform, content library, customer success or renewals tool, and wherever SME tasks live.
 2. Map every data point each number needs to a source, using the field-to-source map in that file.
 3. For a missing source, search the connector registry and suggest a connector.
-4. If there is still no connector, ask for an export in the tab layout of `assets/bid-reporting-dashboard.xlsx`.
+4. If there is still no connector, ask for an export in the tab layout of the [Workbook](references/workbook.md).
 5. Show the map and confirm it with the user before pulling anything. Save it with the setup.
 
 ## 3. Definitions
@@ -73,7 +73,7 @@ For every number:
 Read [Outputs](references/outputs.md).
 
 - **In Claude with Artifacts:** publish one page laid out like the deck's dashboard slide. Eight tiles (the seven numbers and the war room), each with its value, the change against last period and a one-line note. Below them, the war-room table of must-win deals. A footer with the definitions, sources, join match rate, period and refresh date.
-- **In any other client, or when the user asks for a spreadsheet:** fill `assets/bid-reporting-dashboard.xlsx` with the pulled data (delete the example rows first) and hand the file back.
+- **In any other client, or when the user asks for a spreadsheet:** build the spreadsheet from the [Workbook](references/workbook.md), fill it with the pulled data and hand the file back.
 
 ## 6. Weekly refresh
 
@@ -99,5 +99,5 @@ When the user wants a written page for the CRO before the forecast call, run the
 
 ## Included resources
 
-- `assets/bid-reporting-dashboard.xlsx`: the reference spreadsheet. Its tabs are the export layout (Deals, Bids, Leaks, Renewals), and its Dashboard and War room tabs compute every tile with formulas. The example rows are fictional.
+- `references/workbook.md`: the reference spreadsheet as a build spec. Its tabs are the export layout (Deals, Bids, Leaks, Renewals), and its Dashboard and War room tabs compute every tile with formulas.
 - `references/`: one file per number, plus connections, outputs and the CRO one-pager.

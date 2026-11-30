@@ -1,4 +1,5 @@
 {
+  "pluginDir": "plugins/rfp-response-skills",
   "siteRepo": "ConquestCapital/site",
   "siteRef": "origin/main",
   "filesPath": "frontend/public/skills/files",
