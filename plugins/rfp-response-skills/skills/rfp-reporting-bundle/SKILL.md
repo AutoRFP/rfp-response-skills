@@ -41,7 +41,7 @@ Ask one round of questions, up to four (AskUserQuestion in Claude, one short mes
 
 1. **Bid-touched deal:** what links a deal to a bid? A CRM field or checkbox, a link from the RFP platform project to the opportunity, or a match on account name within a date window. Recommend the CRM field when one exists.
 2. **Period:** this quarter against last quarter, this month against last month, or another span the forecast call uses.
-3. **Go/no-go calls and overrides:** where are the call and the person who overrode it recorded? RFP platform, a CRM field, a spreadsheet, or nowhere yet.
+3. **Go/no-go calls and overrides:** where are the call and whether it was overridden recorded? Record only Yes or blank for an override, never the name of the person who made it. RFP platform, a CRM field, a spreadsheet, or nowhere yet.
 4. **Leak reasons:** tag leaks by the four hand-offs (sales to bid, bid to legal, negotiation, delivery), or by the team's own list?
 
 If nobody is there to answer, use the recommended option, state the assumption in the footer, and continue. Save the answers into the setup. Ask the user to confirm the definitions with RevOps, so the bid team's pipeline number matches theirs.

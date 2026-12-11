@@ -27,7 +27,7 @@ Fill this map with the user. One row per data point, with the system, the object
 | Pipeline influenced | Bid submitted date | RFP platform | | |
 | Revenue leakage | Lost or delayed, days delayed | CRM | | |
 | Revenue leakage | Hand-off reason | CRM or a leak log | | |
-| Go/no-go accuracy | Call, overridden by, outcome, outcome date | RFP platform, CRM or a spreadsheet | | |
+| Go/no-go accuracy | Call, overridden (Yes or blank), outcome, outcome date | RFP platform, CRM or a spreadsheet | | |
 | SME bottleneck tax | Days waiting by team (product, legal, security) | RFP platform or task tool | | |
 | Content use | Library items used per bid | Content library or RFP platform | | |
 | Requirement gaps | Gap or objection on lost and open bids | CRM loss reasons, win/loss reviews, RFP requirements | | |
@@ -50,7 +50,7 @@ Ask for one file per data tab of the [Workbook](workbook.md), as CSV or XLSX: on
 
 **Deals** (CRM, plus the weekly review): Deal ID, Account, Deal name, Segment, Size band, Amount, Status (Open, Won, Lost), Created, Close date, Forecast category (Commit, Most likely, Best case, Pipeline, Closed), Needs an RFP (Y or N), Owner, Stage, Last activity, Buyer contacts, Readiness (On track, Watch, At risk), Main risk, The ask.
 
-**Bids** (RFP platform): Bid ID, Deal ID, Account, Bid type, Received, Due, Submitted, Go/no-go call (Go or No-go), Overridden by, Outcome (Won, Lost, Pending, Not submitted), Outcome date, SME days: product, SME days: legal, SME days: security, Library items used (separated by semicolons), Gap or objection, Status, Notes, Owner.
+**Bids** (RFP platform): Bid ID, Deal ID, Account, Bid type, Received, Due, Submitted, Go/no-go call (Go or No-go), Overridden (Yes or blank), Outcome (Won, Lost, Pending, Not submitted), Outcome date, SME days: product, SME days: legal, SME days: security, Library items used (separated by semicolons), Gap or objection, Status, Notes, Owner.
 
 **Leaks** (CRM or the bid team's log): Deal ID, Account, Value, Leak type (Lost or Delayed), Days delayed, Hand-off reason, Date recorded, What happened.
 

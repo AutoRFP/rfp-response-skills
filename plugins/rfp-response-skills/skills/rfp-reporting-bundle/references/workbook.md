@@ -61,7 +61,7 @@ The export columns are the ones in [Connections](connections.md), section 4. The
 | G | Due |  |
 | H | Submitted |  |
 | I | Go/no-go call |  |
-| J | Overridden by |  |
+| J | Overridden (Yes or blank) |  |
 | K | Outcome |  |
 | L | Outcome date |  |
 | M | SME days: product |  |
