@@ -11,7 +11,7 @@ Qualification calls are a forecast. Every no-go that was overridden is a bet, an
 | Field | Usually in | Spreadsheet column |
 | --- | --- | --- |
 | The go/no-go call on each bid | RFP platform, a CRM field, or a spreadsheet | Bids: Go/no-go call |
-| Who overrode a no-go | Same place as the call | Bids: Overridden by |
+| Whether a no-go was overridden (Yes or blank) | Same place as the call | Bids: Overridden |
 | Outcome (won, lost, pending, not submitted) | RFP platform or CRM | Bids: Outcome |
 | Outcome date | RFP platform or CRM close date | Bids: Outcome date |
 | Deal value, segment | CRM | Deals: Amount, Segment |
@@ -28,13 +28,14 @@ Count only decided bids (won or lost) with an outcome date in the period.
 
 Record the call before the outcome is known. A call recorded after the result cannot be scored, so leave it out and say how many were left out.
 
+Record whether a no-go was overridden, never who overrode it. Every rate here is a team total, so the report does not score or rank any named person.
+
 Change against last period: this period's rate − last period's rate, in points.
 
 ## Cuts
 
 - All bids, then segment (for example enterprise and public sector).
 - Bid type.
-- Who overrode the call (sales leader, account executive), for the bid team's own review.
 - Reason for the call (fit, capacity, incumbent, price).
 
 ## What good looks like
@@ -48,5 +49,5 @@ A no-go you cannot quantify looks like lost revenue. So does a team that only ev
 ## Not tracked
 
 - **Calls not recorded:** show Not tracked. Start recording the call, its reason and the date on every opportunity before work starts.
-- **Overrides not recorded:** show the win rate on backed bids only, and Not tracked for the comparison. Add an "overridden by" field next to the call.
+- **Overrides not recorded:** show the win rate on backed bids only, and Not tracked for the comparison. Add an "overridden" field, Yes or blank, next to the call.
 - **Fewer than 10 decided bids in a cut:** show the counts beside the rates, or use the trailing four quarters and say so.
