@@ -61,7 +61,7 @@ A useful high-signal source is official or statutory, specific to the offering's
 
 ### Example only
 
-The cards below show the method for a workforce-management offering such as Workforce.com. Use them only when the user's offering is actually about workforce, payroll, HR, or employment. Do not copy them onto any other deal.
+The cards below show the method for a workforce-management offering such as Workforce. Use them only when the user's offering is actually about workforce, payroll, HR, or employment. Do not copy them onto any other deal.
 
 - Employment court cases: underpayments, specific legal risks, penalties or enforcements. Prefer official court, tribunal, or regulator records in the named jurisdiction.
 - Wage equality reporting: employee type breakdown, headcount growth, wage cost details. Prefer statutory pay-gap or equivalent public reports.
@@ -77,13 +77,13 @@ For each source you kept, write one to three precise queries, run them if browsi
 
 ```text
 Website
-site:organisation.example (about OR values OR "our story" OR leadership)
+site:[organisation-domain] (about OR values OR "our story" OR leadership)
 
 Investor Center
-site:organisation.example ("annual report" OR "investor presentation" OR "full year") (filetype:pdf OR filetype:xlsx)
+site:[organisation-domain] ("annual report" OR "investor presentation" OR "full year") (filetype:pdf OR filetype:xlsx)
 
 Job Ads
-site:organisation.example (careers OR jobs) ("we are looking" OR "you will" OR "this role")
+site:[organisation-domain] (careers OR jobs) ("we are looking" OR "you will" OR "this role")
 
 News
 "Organisation Name" (investigation OR lawsuit OR "regulatory" OR initiative OR "strategic priority")

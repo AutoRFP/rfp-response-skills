@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkPluginFile, frontmatterLineProblems, imageMentions } from './lib/directory-rules.mjs';
+import { checkPluginFile, frontmatterLineProblems, imageMentions, policyTextProblems } from './lib/directory-rules.mjs';
 import { RESERVED_WORDS, SKILL_NAME, readSkillFrontmatter, splitFrontmatter } from './lib/frontmatter.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -180,7 +180,11 @@ for (const f of pluginFiles) {
   const result = checkPluginFile(f, buf);
   for (const e of result.errors) err(`${pluginRel}/${e}`);
   for (const w of result.warnings) warn(`${pluginRel}/${w}`);
-  if (result.kind === 'text') texts.set(f, buf.toString('utf8'));
+  if (result.kind === 'text') {
+    const text = buf.toString('utf8');
+    texts.set(f, text);
+    for (const p of policyTextProblems(f, text)) err(`${pluginRel}/${p}`);
+  }
   if (result.kind === 'image') images.push(f);
 }
 for (const w of imageMentions(texts, images)) warn(`${pluginRel}/${w}`);

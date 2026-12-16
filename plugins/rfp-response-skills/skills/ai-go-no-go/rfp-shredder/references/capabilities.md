@@ -47,7 +47,7 @@ Unified regulatory reporting and compliance operations platform purpose-built fo
 - Single Sign-On (SSO) via SAML 2.0 and OIDC
 - Role-based access control (RBAC) with granular permissions
 - Real-time collaboration with commenting and task assignment
-- Bulk data import/export (CSV, Excel, API)
+- Bulk data import and export (CSV, Excel, API)
 
 ---
 
@@ -93,7 +93,7 @@ Unified regulatory reporting and compliance operations platform purpose-built fo
 | Certification / Standard | Status |
 |---|---|
 | SOC 2 Type II | Current (renewed annually) |
-| ISO 27001:2022 | Certified |
+| ISO 27001 (2022) | Certified |
 | ISO 27701 (Privacy) | Certified |
 | PCI DSS Level 1 | **Not certified.** Vaultline does not process, store, or transmit cardholder data. |
 | CSA STAR Level 2 | Certified |

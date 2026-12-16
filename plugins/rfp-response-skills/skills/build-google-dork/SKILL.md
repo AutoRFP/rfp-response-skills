@@ -17,7 +17,7 @@ Use `site:`, `filetype:`, quoted phrases, `OR`, and exclusions only when they im
 
 ```text
 Official reports
-site:organisation.example ("annual report" OR "impact report" OR strategy) (filetype:pdf OR filetype:xlsx)
+site:[organisation-domain] ("annual report" OR "impact report" OR strategy) (filetype:pdf OR filetype:xlsx)
 
 Topic signals
 "Organisation Name" ("Primary topic" OR "Related term") (filetype:pdf OR filetype:xlsx)

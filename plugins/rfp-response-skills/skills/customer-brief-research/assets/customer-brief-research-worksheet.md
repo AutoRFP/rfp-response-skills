@@ -65,7 +65,7 @@ Use only for public reports, filings, and government material. Do not search for
 
 | Research aim | Copy-ready query | Result to review |
 | --- | --- | --- |
-| Official reports | `site:organisation.example ("annual report" OR "impact report" OR strategy) (filetype:pdf OR filetype:xlsx)` | |
+| Official reports | `site:[organisation-domain] ("annual report" OR "impact report" OR strategy) (filetype:pdf OR filetype:xlsx)` | |
 | Government records | `("Organisation Name") ("Primary topic") (site:government-domain OR site:regulator-domain) (filetype:pdf OR filetype:xlsx)` | |
 | Topic signals | `"Organisation Name" ("Primary topic" OR "Related term") (filetype:pdf OR filetype:xlsx)` | |
 

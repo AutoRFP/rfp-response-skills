@@ -197,3 +197,44 @@ export function frontmatterLineProblems(raw) {
   });
   return problems;
 }
+
+/**
+ * Check text content against Anthropic directory policy rules that block or flag
+ * submissions: install/download/shell commands, package managers, $VAR variables,
+ * settings/agent files, hook names, CLI flags, HTML character codes, malformed
+ * links, and web addresses outside the top-level README, license, or plugin.json.
+ * @param {string} rel   path relative to the plugin root, with forward slashes
+ * @param {string} text  UTF-8 file content
+ * @returns {string[]} errors
+ */
+export function policyTextProblems(rel, text) {
+  const errors = [];
+  const lines = text.split(/\r?\n/);
+  const allowUrls = rel === 'README.md' || rel === '.claude-plugin/plugin.json' || /^LICENSE(\.txt)?$/i.test(rel);
+  const rules = [
+    { re: /\binstall(?:ing|ation|er|s|ed)?\b/i, msg: 'install wording' },
+    { re: /\bdownload(?:ing|s|ed)?\b/i, msg: 'download wording' },
+    { re: /\b(npm|npx|yarn|pnpm|bun|pip|pip3|pipx|uv|poetry|conda|brew|apt-get|apt|yum|dnf|cargo|gem|composer|choco|winget)\b/i, msg: 'package manager name' },
+    { re: /\b(curl|wget|claude\s+plugin)\b|```(?:bash|sh|zsh)\b|\/mnt\/user-data\//i, msg: 'shell command or container path' },
+    { re: /\$[A-Za-z_{][A-Za-z0-9_]*/, msg: 'variable-like $NAME token' },
+    { re: /\b(\.mcp\.json|CLAUDE\.md|CLAUDE\.local\.md|AGENTS\.md|hooks\.json|settings\.json)\b/i, msg: 'agent or settings filename' },
+    { re: /\b(SessionStart|SessionEnd|PreToolUse|PostToolUse|PostToolUseFailure|PermissionRequest|UserPromptSubmit|Notification|SubagentStart|SubagentStop|PreCompact|Stop)\b/, msg: 'hook name' },
+    { re: /(?<!-)--[a-zA-Z][a-zA-Z0-9-]+/, msg: 'CLI option flag' },
+    { re: /\b(subagent|sub-agent)\b/i, msg: 'subagent reference' },
+    { re: /&#\d+;|&#x[0-9a-fA-F]+;/, msg: 'HTML numeric character code' },
+    { re: /\[[^\]]*\]\([^)\n]*\s+[^)\n]*\)/, msg: 'Markdown link target contains whitespace' },
+  ];
+
+  lines.forEach((line, idx) => {
+    const n = idx + 1;
+    for (const { re, msg } of rules) {
+      const m = re.exec(line);
+      if (m) errors.push(`${rel}:${n}: ${msg} ("${m[0]}")`);
+    }
+    if (!allowUrls) {
+      const urlMatch = /https?:\/\/\S+/i.exec(line);
+      if (urlMatch) errors.push(`${rel}:${n}: web address outside top-level README/license/plugin.json ("${urlMatch[0]}")`);
+    }
+  });
+  return errors;
+}
