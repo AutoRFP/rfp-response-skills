@@ -108,7 +108,7 @@ If Go or Conditional Go: 2-3 potential win themes based on strong capability fit
 ## Output Format
 
 - Quick assessments: structured markdown directly in conversation
-- Formal reports: create as `.md` in /mnt/user-data/outputs/ and present to user
+- Formal reports: create as a Markdown file and present to user
 - If user requests DOCX or PDF, use the appropriate creation skill
 
 ## Important Principles

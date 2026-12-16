@@ -2,20 +2,9 @@
 
 Sixteen agent skills for teams that answer RFPs, tenders, ITTs and DDQs. They cover the whole response: deciding whether to bid, pulling every requirement into a compliance matrix, researching the buyer and the competition, preparing SME interviews, writing the executive summary, checking the draft for contradictions, scoring it the way an evaluation panel would, and reporting bid results to sales leadership.
 
-The skills work in Claude (claude.ai, the desktop and mobile apps, and Cowork) and in Claude Code. They are skills only: no MCP server, no hooks, and no external services. Built by [AutoRFP.ai](https://autorfp.ai). The same skills are listed, with one-skill downloads, at [autorfp.ai/skills/claude-rfp-skills-bundle](https://autorfp.ai/skills/claude-rfp-skills-bundle).
+The skills work in Claude (claude.ai, the desktop and mobile apps, and Cowork) and in Claude Code. They are skills only: no MCP server, no hooks, and no external services. Built by [AutoRFP.ai](https://autorfp.ai). The same skills are also listed individually at [autorfp.ai/skills/claude-rfp-skills-bundle](https://autorfp.ai/skills/claude-rfp-skills-bundle).
 
-## Install
-
-**From Anthropic's plugin directory.** Search for "RFP Response Skills" in the directory in Claude or Claude Code and install it.
-
-**From this repository in Claude Code:**
-
-```bash
-claude plugin marketplace add AutoRFP/rfp-response-skills
-claude plugin install rfp-response-skills@rfp-response-skills
-```
-
-**In claude.ai:** open Customize, then Plugins, add `AutoRFP/rfp-response-skills` as a marketplace and install the plugin. To install one skill on its own, download it from [the bundle page](https://autorfp.ai/skills/claude-rfp-skills-bundle) and upload it under Customize, then Skills.
+## Usage
 
 Claude picks the right skill from what you ask. In Claude Code you can also call one directly, for example `/rfp-response-skills:ai-go-no-go`.
 
@@ -83,7 +72,7 @@ Claude picks the right skill from what you ask. In Claude Code you can also call
 - The plugin is instructions only: Markdown, text and JSON files plus one icon. It ships no scripts, programs or binary files.
 - Nothing is sent to AutoRFP.ai or to any other service by this plugin. There is no MCP server, hook, agent or background process.
 - The research skills use the web search and browsing tools your Claude already has, and any connectors you have chosen to enable (for example a CRM or email connector for Internal Research). Each skill falls back to files you upload when a connector isn't there.
-- `pdf-insight-finder` describes how to highlight passages in a PDF with PyMuPDF. When Python and PyMuPDF are on your machine, Claude writes and runs that step locally; it asks before installing anything, and the skill works without it.
+- `pdf-insight-finder` describes how to highlight passages in a PDF with PyMuPDF. When Python and PyMuPDF are available in your environment, Claude writes and runs that step locally; otherwise the skill falls back to the Markdown evidence ledger and manifest without modifying the PDF.
 - `rfp-reporting-bundle` describes its dashboard spreadsheet as a build spec, and Claude builds the workbook in your session. `customer-brief-research` includes a Markdown worksheet, and Claude makes a Word or Google Doc copy only when you ask.
 - No skill pulls instructions from the internet. Everything Claude follows is in this plugin.
 

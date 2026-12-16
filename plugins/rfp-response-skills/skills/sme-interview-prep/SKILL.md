@@ -49,7 +49,7 @@ How to search:
 
 - For each question or cluster of related questions, search with several phrasings: the question's own words, its key nouns, synonyms, the sector, and the buyer's name.
 - Open and read the candidate items. Do not judge from titles. For each, check what it gives: an outcome, evidence (a number, its source and period), a proof point, whether it fits this buyer, and its date.
-- Work through every question. Stop on a question once you hold strong material. Go deeper on heavily weighted questions. For a long RFP, split the work by subject and run the searches in parallel if subagents are available.
+- Work through every question. Move on from a question once you hold strong material. Go deeper on heavily weighted questions. For a long RFP, split the work by subject and search across topics in parallel when your environment supports it.
 - Cite where everything came from (title, location, date). Separate fact from inference. Never invent a figure, a name or a result. When a figure matters, quote it exactly instead of paraphrasing.
 - Do not copy another customer's confidential details into the plan. Cite the source and carry over only what is already approved for reuse.
 

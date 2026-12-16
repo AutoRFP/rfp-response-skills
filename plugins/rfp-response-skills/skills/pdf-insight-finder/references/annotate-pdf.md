@@ -2,7 +2,7 @@
 
 How to turn the evidence manifest into a colour-highlighted copy of the PDF. Nothing here is bundled as a script: write the few lines it needs in the run, using Python 3 and PyMuPDF.
 
-PyMuPDF is not part of this plugin. If it is missing, ask the user before installing anything, and point them to the PyMuPDF installation guide (https://pymupdf.readthedocs.io/en/latest/installation.html). Without it, use the fallback in SKILL.md: the ledger and the manifest, with no claim that a PDF was modified.
+PyMuPDF is not part of this plugin. Only run this annotation step if Python 3 and PyMuPDF are already available in the environment; otherwise use the fallback in SKILL.md: produce the ledger and the manifest, with no claim that a PDF was modified.
 
 ## The manifest
 
@@ -31,14 +31,14 @@ Use an opacity of 0.36, and set each annotation's content to the category name (
 
 ## Steps
 
-1. Read the manifest. Stop if it is not a non-empty array, an entry lacks `page`, `category` or `text`, the category is not one of the three, or the page is outside the document.
-2. Open the PDF with PyMuPDF (`pymupdf.open`).
-3. For each entry, search its page for the exact text with `page.search_for(text, quads=True)`. If nothing is found, record the entry as missing and move on.
+1. Read the manifest. Do not proceed if it is not a non-empty array, an entry lacks `page`, `category` or `text`, the category is not one of the three, or the page is outside the document.
+2. Open the PDF with PyMuPDF.
+3. For each entry, search its page for the exact text with quad coordinates enabled. If nothing is found, record the entry as missing and move on.
 4. If any entry is missing, write no output at all. Report the missing entries (number, page, text), fix the excerpts against the PDF, and run again. Never highlight a near match.
-5. Otherwise add one highlight per entry with `page.add_highlight_annot(quads)`, then set its colour with `set_colors(stroke=...)`, its opacity, and its content with `set_info`, and call `update()`.
-6. Save to a new file, such as `[original name]-annotated.pdf`, with `garbage=4` and `deflate=True`. Never overwrite the original unless the user asked for that.
+5. Otherwise add one highlight annotation per entry from those quads, set its stroke colour, opacity, and info content, and apply the annotation update.
+6. Save to a new file, such as `[original name]-annotated.pdf`, with garbage collection level 4 and deflate enabled. Never overwrite the original unless the user asked for that.
 7. Report how many highlights each category got.
 
 ## Check before handoff
 
-Render the annotated pages (for example with `page.get_pixmap()`), look at them, and confirm each highlight covers the intended words and nothing else. Then return the annotated PDF, the ledger and the five-bullet summary.
+Render the annotated pages as page images, look at them, and confirm each highlight covers the intended words and nothing else. Then return the annotated PDF, the ledger and the five-bullet summary.
